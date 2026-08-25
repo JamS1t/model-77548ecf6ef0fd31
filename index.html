@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AETHER — Personal Energy System</title>
+    <meta name="description" content="AETHER ONE. One hundred watts of silent, endless energy — machined from a single billet of titanium." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23f0a44a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0a44a'/%3E%3C/svg%3E" />
+    <style>
+      html, body { background: #060608; margin: 0; }
+      #loader { position: fixed; inset: 0; z-index: 100; background: #060608; display: flex; align-items: center; justify-content: center; }
+    </style>
+  </head>
+  <body>
+    <div id="loader" aria-hidden="true">
+      <div class="l-inner">
+        <svg class="l-ring" viewBox="0 0 64 64" width="56" height="56">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(236,234,228,.12)" stroke-width="2"/>
+          <circle class="l-arc" cx="32" cy="32" r="26" fill="none" stroke="#f0a44a" stroke-width="2" stroke-linecap="round" stroke-dasharray="40 124"/>
+        </svg>
+        <div class="l-num mono"><span id="lpct">00</span></div>
+        <div class="l-word mono">AETHER</div>
+      </div>
+    </div>
+
+    <canvas id="gl"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="progress" aria-hidden="true"></div>
+
+    <header id="nav" class="pe">
+      <a class="logo" href="#hero" data-nav aria-label="AETHER home">
+        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+          <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="16" r="3.6" fill="#f0a44a"/>
+          <path d="M16 3.5v5M28.5 16h-5M16 28.5v-5M3.5 16h5" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>AETHER</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#design">Design</a>
+        <a href="#features">Features</a>
+        <a href="#tech">Core</a>
+        <a href="#specs">Specs</a>
+      </nav>
+      <button class="btn btn-primary btn-sm" data-open-reserve>Reserve</button>
+      <button id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    </header>
+
+    <div id="menu" aria-hidden="true">
+      <nav class="menu-links" aria-label="Mobile">
+        <a href="#design" data-nav>Design</a>
+        <a href="#features" data-nav>Features</a>
+        <a href="#tech" data-nav>Core</a>
+        <a href="#specs" data-nav>Specs</a>
+        <a href="#cta" data-nav>Reserve</a>
+      </nav>
+      <p class="mono menu-foot">AETHER ONE — REV 2.7</p>
+    </div>
+
+    <main>
+      <section id="hero">
+        <div class="wrap hero-wrap pe">
+          <p class="eyebrow hr" style="--d:.05s">Aether One · Personal Energy System</p>
+          <h1 class="display">
+            <span class="hl" style="--d:.15s"><span>Power has</span></span>
+            <span class="hl" style="--d:.28s"><span>a new <em>form.</em></span></span>
+          </h1>
+          <p class="lede hr" style="--d:.45s">One hundred watts of silent, endless energy.<br/>Machined from a single billet. Alive with light.</p>
+          <div class="cta-row hr" style="--d:.58s">
+            <button class="btn btn-primary" data-open-reserve>Reserve yours</button>
+            <a class="btn btn-ghost" href="#tech" data-nav>See inside
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <dl class="hero-stats mono hr" style="--d:.75s">
+          <div><dt>Runtime</dt><dd>72 h</dd></div>
+          <div><dt>Output</dt><dd>100 W</dd></div>
+          <div><dt>Weight</dt><dd>214 g</dd></div>
+          <div><dt>Cycles</dt><dd>&infin;</dd></div>
+        </dl>
+        <div class="scroll-cue mono" aria-hidden="true">Scroll<span class="cue-line"><i></i></span></div>
+        <div class="side-tag mono" aria-hidden="true">REV 2.7 — TITANIUM UNIBODY</div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="mq-track mono">
+          <span>AETHER ONE&ensp;—&ensp;SILENT FUSION&ensp;—&ensp;72H AUTONOMY&ensp;—&ensp;IP68&ensp;—&ensp;GRADE-5 TITANIUM&ensp;—&ensp;ZERO EMISSIONS&ensp;—&ensp;</span><span>AETHER ONE&ensp;—&ensp;SILENT FUSION&ensp;—&ensp;72H AUTONOMY&ensp;—&ensp;IP68&ensp;—&ensp;GRADE-5 TITANIUM&ensp;—&ensp;ZERO EMISSIONS&ensp;—&ensp;</span>
+        </div>
+      </div>
+
+      <section id="design">
+        <span class="ghost" data-parallax="-0.10" aria-hidden="true">BILLET</span>
+        <div class="wrap grid-2">
+          <div class="col-a pe" data-reveal>
+            <p class="eyebrow">01 · Industrial Design</p>
+            <h2>Machined,<br />not manufactured.</h2>
+          </div>
+          <div class="copy col-b pe" data-reveal>
+            <p>Every AETHER begins as a five-hundred-gram billet of aerospace titanium. Forty minutes of precision milling later, four hundred grams of it are gone — swept away into curls of metal — leaving a seamless unibody held to a tolerance of four microns.</p>
+            <p>There are no screws. No seams. No battery door. The shell is sealed at the molecular level and finished by hand: micro-bead blasted, then anodized to a depth that will outlive its owner.</p>
+          </div>
+        </div>
+        <ul class="mat-strip mono pe" data-reveal>
+          <li>Ti-6Al-4V</li>
+          <li>Sapphire</li>
+          <li>Aerogel</li>
+          <li>Graphene</li>
+          <li>Vacuum</li>
+        </ul>
+      </section>
+      <section id="features">
+        <div class="wrap">
+          <header class="sec-head pe" data-reveal>
+            <p class="eyebrow">02 · Capabilities</p>
+            <h2>Built to disappear<br />into your life.</h2>
+          </header>
+          <div class="cards">
+            <article class="card pe" data-reveal style="--d:.0s">
+              <svg class="c-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <p class="c-num mono">01</p>
+              <h3>Adaptive Output</h3>
+              <p>Reads the device in your hand and flows between 5&nbsp;W and 100&nbsp;W without a flicker, a surge, or a thought.</p>
+            </article>
+            <article class="card pe" data-reveal style="--d:.08s">
+              <svg class="c-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p class="c-num mono">02</p>
+              <h3>Silent Fusion</h3>
+              <p>The Arc Core constrains a hydrogen plasma with magnetic fields — zero combustion, zero noise, zero emissions.</p>
+            </article>
+            <article class="card pe" data-reveal style="--d:.16s">
+              <svg class="c-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8c2 0 2-1.5 4-1.5S9 8 11 8s2-1.5 4-1.5S17 8 19 8s2-1.5 2-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 13c2 0 2-1.5 4-1.5S9 13 11 13s2-1.5 4-1.5S17 13 19 13s2-1.5 2-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 18c2 0 2-1.5 4-1.5S9 18 11 18s2-1.5 4-1.5S17 18 19 18s2-1.5 2-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p class="c-num mono">03</p>
+              <h3>Thermal Grace</h3>
+              <p>An aerogel lining holds the shell at skin temperature even at full draw. Hold it all night; feel nothing but titanium.</p>
+            </article>
+            <article class="card pe" data-reveal style="--d:.24s">
+              <svg class="c-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 10-2.5 5.8L20 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p class="c-num mono">04</p>
+              <h3>Self-Sustaining</h3>
+              <p>Ambient photonic harvesting trickles charge back into the cell while it rests. It never truly sleeps. Neither does your power.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="tech">
+        <div class="wrap narrow pe">
+          <p class="eyebrow" data-reveal>03 · The Arc Core</p>
+          <h2 data-reveal>Look inside.</h2>
+          <p class="lede" data-reveal>Keep scrolling. The device opens for you.</p>
+        </div>
+        <div class="readout mono" id="readout" aria-hidden="true">Disassembly <b id="readout-v">000%</b></div>
+        <p class="tech-close copy pe" data-reveal>Fourteen grams of starlight,<br/>held in check by fields thinner than a human hair.</p>
+        <template id="label-tpl">
+          <div class="tlabel mono"><span class="tl-dot"></span><span class="tl-txt"><b></b><i></i></span></div>
+        </template>
+      </section>
+
+      <section id="specs">
+        <div class="wrap grid-specs">
+          <div class="spec-intro pe" data-reveal>
+            <p class="eyebrow">04 · Specifications</p>
+            <h2>Numbers that<br />speak quietly.</h2>
+            <button class="btn btn-ghost" id="specdl">
+              Download spec sheet
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <dl class="speclist pe" data-reveal>
+            <div><dt>Dimensions</dt><dd>148 × 34 mm</dd></div>
+            <div><dt>Weight</dt><dd><span data-count="214">0</span> g</dd></div>
+            <div><dt>Cell</dt><dd>Arc-Core solid-state H²</dd></div>
+            <div><dt>Output</dt><dd>100 W cont. · 400 W peak</dd></div>
+            <div><dt>Capacity</dt><dd>1.2 kWh effective</dd></div>
+            <div><dt>Runtime</dt><dd><span data-count="72">0</span> h typical use</dd></div>
+            <div><dt>Recharge</dt><dd>Ambient harvest · USB-C PD 240 W</dd></div>
+            <div><dt>Shell</dt><dd>Grade-5 titanium unibody</dd></div>
+            <div><dt>Lens</dt><dd>Sapphire crystal</dd></div>
+            <div><dt>Sealing</dt><dd>IP68 · MIL-STD-810G</dd></div>
+            <div><dt>Radios</dt><dd>BLE 5.4 · UWB finding</dd></div>
+            <div><dt>Warranty</dt><dd><span data-count="10">0</span> years</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="story">
+        <span class="ghost" data-parallax="0.08" aria-hidden="true">LIGHT</span>
+        <div class="wrap story-wrap pe">
+          <p class="mani-line" data-reveal>We were tired of carrying chargers.</p>
+          <p class="mani-line" data-reveal>So we bottled a quiet sun.</p>
+          <p class="mani-line" data-reveal>No cables. No noise. No anxiety.</p>
+          <p class="mani-line accent" data-reveal>Just light, on demand.</p>
+        </div>
+      </section>
+
+      <section id="cta">
+        <div class="wrap cta-wrap pe">
+          <p class="eyebrow" data-reveal>First production run · 5,000 units</p>
+          <h2 class="display-sm" data-reveal>Hold the future.</h2>
+          <p class="price mono" data-reveal>$1,299 — ships Q3 2027</p>
+          <button class="btn btn-primary btn-lg" data-open-reserve data-reveal>Reserve yours</button>
+          <p class="fine" data-reveal>Fully refundable $49 deposit. Cancel anytime, for any reason.</p>
+        </div>
+      </section>
+
+      <footer id="footer" class="pe">
+        <div class="wrap foot-grid">
+          <div class="foot-brand">
+            <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+              <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="16" cy="16" r="3.6" fill="#f0a44a"/>
+            </svg>
+            <span>AETHER</span>
+            <p class="tagline">Designed on Earth.<br />Tuned in orbit.</p>
+          </div>
+          <nav class="foot-nav" aria-label="Footer">
+            <a href="#hero" data-nav>Overview</a>
+            <a href="#design" data-nav>Design</a>
+            <a href="#features" data-nav>Features</a>
+            <a href="#tech" data-nav>Core</a>
+            <a href="#specs" data-nav>Specs</a>
+          </nav>
+          <div class="foot-contact">
+            <a class="mono" href="mailto:hello@aether.energy">hello@aether.energy</a>
+            <p class="mono">&copy; 2027 Aether Energy Corp.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <div id="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-reserve></div>
+      <div class="modal-card pe" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+        <button class="modal-x" data-close-reserve aria-label="Close">&times;</button>
+        <p class="eyebrow">Reservation</p>
+        <h3 id="mtitle">Claim unit №0001–5000.</h3>
+        <form id="rsv-form" novalidate>
+          <label class="mono" for="rsv-email">Email</label>
+          <input id="rsv-email" name="email" type="email" required placeholder="you@earth.net" autocomplete="email" />
+          <p class="f-err mono" id="rsv-err" hidden>Please enter a valid email address.</p>
+          <button class="btn btn-primary btn-block" type="submit">Confirm reservation — $49</button>
+          <p class="fine">Refundable until shipping. No spam, ever.</p>
+        </form>
+        <div class="success" id="rsv-done" hidden>
+          <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+            <circle class="ok-ring" cx="32" cy="32" r="28" fill="none" stroke="#f0a44a" stroke-width="2"/>
+            <path class="ok-check" d="M20 33l8 8 16-17" fill="none" stroke="#f0a44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>You&rsquo;re in.</h3>
+          <p>Your unit is reserved. A confirmation is on its way to your inbox — welcome to the first five thousand.</p>
+          <button class="btn btn-ghost" data-close-reserve>Back to the light</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
